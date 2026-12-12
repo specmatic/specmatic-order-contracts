@@ -38,6 +38,28 @@ jobs:
             specmatic/enterprise \
             examples validate --specs-dir=io/specmatic/examples/store/openapi
 
+      - name: Validate Provider OpenAPI examples
+        run: |
+          docker run -v "$(pwd):/usr/src/app" \
+            -v "$HOME/.specmatic:/root/.specmatic:ro" \
+            specmatic/enterprise \
+            examples validate \
+            --spec-file=io/specmatic/examples/store/openapi/api_products_v1.yaml \
+            --examples-dir=io/specmatic/examples/store/openapi/examples/providers
+
+      - name: Validate Consumer OpenAPI examples
+        run: |
+          consumer_overlay=io/specmatic/examples/store/openapi/api_products_v1_consumer_overlay.yaml
+          active_overlay=io/specmatic/examples/store/openapi/api_products_v1_overlay.yaml
+          mv "$consumer_overlay" "$active_overlay"
+          trap 'mv "$active_overlay" "$consumer_overlay"' EXIT
+          docker run -v "$(pwd):/usr/src/app" \
+            -v "$HOME/.specmatic:/root/.specmatic:ro" \
+            specmatic/enterprise \
+            examples validate \
+            --spec-file=io/specmatic/examples/store/openapi/api_products_v1.yaml \
+            --examples-dir=io/specmatic/examples/store/openapi/examples/consumers
+
       - name: Run backward compatibility check
         env:
           SPECMATIC_LICENSE_CONTENT: ${{ secrets.SPECMATIC_LICENSE_KEY }}
