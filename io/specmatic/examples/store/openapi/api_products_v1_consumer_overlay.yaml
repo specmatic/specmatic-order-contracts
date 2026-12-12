@@ -1,0 +1,22 @@
+overlay: 1.0.0
+info:
+  title: Products API key requirement
+  version: 1.0.0
+actions:
+  - target: $.components
+    update:
+      securitySchemes:
+        ProductsApiKey:
+          type: apiKey
+          in: header
+          name: Authorization
+
+  - target: "$.paths['/products'].post"
+    update:
+      security:
+        - ProductsApiKey: []
+
+  - target: "$.paths['/products/{id}'].put"
+    update:
+      security:
+        - ProductsApiKey: []

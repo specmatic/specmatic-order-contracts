@@ -1,0 +1,27 @@
+{
+    "http-request": {
+        "path": "/products/755.0",
+        "method": "PUT",
+        "headers": {
+            "Content-Type": "application/json"
+        },
+        "body": {
+            "name": "Ergonomic Rubber Knife",
+            "cost": 900
+        },
+        "description": "This is an example of a request to update an existing entity at the /products/755.0 endpoint "
+    },
+    "http-response": {
+        "status": 200,
+        "body": {
+            "id": 777,
+            "name": "Ergonomic Rubber Knife",
+            "cost": 900
+        },
+        "status-text": "OK",
+        "headers": {
+            "Content-Type": "application/json"
+        },
+        "description": "This is an example of a response after updating an existing entity at the /products/755.0 endpoint "
+    }
+}

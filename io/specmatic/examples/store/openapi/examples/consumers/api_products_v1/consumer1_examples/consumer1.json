@@ -1,0 +1,28 @@
+{
+    "http-request": {
+        "path": "/products/956",
+        "method": "PUT",
+        "headers": {
+            "Authorization": "example-api-key",
+            "Content-Type": "application/json"
+        },
+        "body": {
+            "name": "Small Steel Table",
+            "cost": 468
+        },
+        "description": "This is an example of a request to update an existing entity at the /products/956.0 endpoint "
+    },
+    "http-response": {
+        "status": 200,
+        "body": {
+            "id": 207,
+            "name": "Small Steel Table",
+            "cost": 468
+        },
+        "status-text": "OK",
+        "headers": {
+            "Content-Type": "application/json"
+        },
+        "description": "This is an example of a response after updating an existing entity at the /products/956.0 endpoint "
+    }
+}

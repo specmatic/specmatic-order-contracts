@@ -1,0 +1,27 @@
+{
+    "http-request": {
+        "path": "/products/288.0",
+        "method": "PUT",
+        "headers": {
+            "Content-Type": "application/json"
+        },
+        "body": {
+            "name": "Synergistic Cotton Bag",
+            "cost": 601
+        },
+        "description": "This is an example of a request to update an existing entity at the /products/288.0 endpoint "
+    },
+    "http-response": {
+        "status": 200,
+        "body": {
+            "id": 492,
+            "name": "Synergistic Cotton Bag",
+            "cost": 601
+        },
+        "status-text": "OK",
+        "headers": {
+            "Content-Type": "application/json"
+        },
+        "description": "This is an example of a response after updating an existing entity at the /products/288.0 endpoint "
+    }
+}
