@@ -19,13 +19,20 @@ jobs:
           echo "${{ secrets.SPECMATIC_LICENSE_KEY }}" > ~/.specmatic/specmatic-license.txt
 
       - name: Run Specmatic linter on OpenAPI specs
+        shell: bash
         run: |
-         docker run --rm \
-          -v "$(pwd):/usr/src/app" \
-          -v "$HOME/.specmatic:/root/.specmatic:ro" \
-          -w /usr/src/app \
-          specmatic/enterprise \
-          lint 'io/specmatic/examples/store/openapi/*.yaml'
+          specs=()
+          for spec in io/specmatic/examples/store/openapi/*.yaml; do
+            [[ -f "$spec" && "$spec" != *_overlay.yaml ]] || continue
+            specs+=("$spec")
+          done
+
+          docker run --rm \
+            -v "$(pwd):/usr/src/app" \
+            -v "$HOME/.specmatic:/root/.specmatic:ro" \
+            -w /usr/src/app \
+            specmatic/enterprise \
+            lint "${specs[@]}"
 
       - name: Generate central contract repo report
         run: |
